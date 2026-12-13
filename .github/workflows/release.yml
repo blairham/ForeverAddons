@@ -1,0 +1,25 @@
+# A vX.Y.Z tag publishes one zip per addon as a GitHub release. The launcher's website lists each with a
+# sources.json entry {"repo": "blairham/ForeverAddons", "asset": "<Addon>-"} and checks it against GitHub's digest.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Package and check
+        env:
+          TAG: ${{ github.ref_name }}
+        run: make check VERSION="${TAG#v}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          . ./UPSTREAM
+          gh release create "$TAG" dist/*.zip --title "$TAG" \
+            --notes "Packaged from Karrz1/ForeverCore at $REF ($DIR). GPL-2.0-or-later; see README.md for credits."

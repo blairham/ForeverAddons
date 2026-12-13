@@ -1,16 +1,17 @@
-# Pre-commit configuration for ForeverAddons (packaging scripts only; the addons themselves are fetched, not committed).
+# Pre-commit configuration for ForeverAddons. The whitespace fixers and misspell skip addons/ so upstream's files stay
+# byte-identical where we have not edited them; otherwise every `make sync` would conflict on whitespace.
 # Install: pre-commit install
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^dist/
+        exclude: ^(dist|addons)/
       - id: end-of-file-fixer
-        exclude: ^dist/
+        exclude: ^(dist|addons)/
       - id: check-yaml
       - id: check-added-large-files
-        args: ['--maxkb=500']
+        args: ['--maxkb=1024']   # ForeverBotsPanel_Locales.lua is ~930 KB
       - id: detect-private-key
 
   - repo: https://github.com/blairham/pre-commit-hooks
@@ -25,6 +26,7 @@ repos:
       - id: misspell
         args: [-locale, US, -error]
         files: \.(md|ya?ml|lua|toc)$
+        exclude: ^addons/
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

@@ -1,4 +1,4 @@
-# Packages every addon from the pinned UPSTREAM commit and checks each zip the way the launcher's website reads it.
+# Packages every addon in addons/ and checks each zip the way the launcher's website reads it.
 name: CI
 on:
   push:

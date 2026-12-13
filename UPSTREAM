@@ -1,4 +1,5 @@
-# The source the zips are packaged from: Karrz's WoW Forever Bots tree. Bump REF to ship newer addons.
+# Where addons/ came from: Karrz's WoW Forever Bots tree, and the commit addons/ was last synced to. addons/ is ours
+# to edit; `make sync REF=<commit or branch>` merges upstream's later changes in and bumps REF.
 REPO=https://github.com/Karrz1/ForeverCore.git
 REF=da0b2636007928cb8fa88751ff1d6e9766b6ed10
 DIR=src/modules/PlayerbotV2/Addon

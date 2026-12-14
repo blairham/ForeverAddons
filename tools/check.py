@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every zip in dist/ the way the launcher's website will read it (ForeverCoreLauncher web/app/community.py):
+"""Checks every zip in dist/ the way the launcher's website will read it (ForeverLauncher web/app/community.py):
 forward-slash relative paths, the expected top folders, the main folder's TOC listing interface 16001."""
 import re
 import sys
